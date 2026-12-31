@@ -1,16 +1,13 @@
 class Solution {
     public int minPatches(int[] nums, int n) {
-        long missing = 1;
-        int patches = 0;
-        int i = 0;
+        long miss = 1;
+        int i = 0, patches = 0;
 
-        while (missing <= n) {
-
-            if (i < nums.length && nums[i] <= missing) {
-                missing += nums[i];
-                i++;
+        while (miss <= n) {
+            if (i < nums.length && nums[i] <= miss) {
+                miss += nums[i++];
             } else {
-                missing += missing;
+                miss += miss;
                 patches++;
             }
         }
